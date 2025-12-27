@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A stress relief app with breathing exercises, timer, journal, calming sounds, and progress tracking">
+    <title>Stress Relief</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Stress Relief</h1>
+            <div class="header-controls">
+                <button id="quickCalmBtn" class="btn btn-primary" aria-label="Quick Calm - Start 60 second breathing session">Quick Calm</button>
+                <button id="themeToggle" class="btn btn-icon" aria-label="Toggle dark mode">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs" role="tablist" aria-label="Main navigation">
+            <button class="tab active" data-tab="breathing" role="tab" aria-selected="true" aria-controls="breathing-panel">Breathing</button>
+            <button class="tab" data-tab="timer" role="tab" aria-selected="false" aria-controls="timer-panel">Timer</button>
+            <button class="tab" data-tab="journal" role="tab" aria-selected="false" aria-controls="journal-panel">Journal</button>
+            <button class="tab" data-tab="sounds" role="tab" aria-selected="false" aria-controls="sounds-panel">Sounds</button>
+            <button class="tab" data-tab="progress" role="tab" aria-selected="false" aria-controls="progress-panel">Progress</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Safety Note -->
+            <div class="safety-note" role="note" aria-label="Safety information">
+                <p>💙 <strong>Safety note:</strong> If you feel overwhelmed, consider reaching out to a professional or a trusted person.</p>
+            </div>
+
+            <!-- Breathing Panel -->
+            <section id="breathing-panel" class="panel active" role="tabpanel" aria-labelledby="breathing-tab">
+                <h2>Guided Breathing</h2>
+                <div class="breathing-container">
+                    <div class="breathing-circle-container">
+                        <div id="breathingCircle" class="breathing-circle">
+                            <div class="breathing-label" id="breathingLabel">Ready</div>
+                            <div class="breathing-countdown" id="breathingCountdown"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="breathing-controls">
+                        <div class="preset-selector">
+                            <label for="breathingPreset">Preset:</label>
+                            <select id="breathingPreset" aria-label="Select breathing pattern">
+                                <option value="4-4-4-4">Box Breathing (4-4-4-4)</option>
+                                <option value="4-7-8">4-7-8 Technique</option>
+                                <option value="5-5-5-5">Extended Box (5-5-5-5)</option>
+                            </select>
+                        </div>
+
+                        <div class="vibration-toggle">
+                            <label for="vibrationToggle">
+                                <input type="checkbox" id="vibrationToggle" aria-label="Enable vibration">
+                                Vibration (if supported)
+                            </label>
+                        </div>
+
+                        <div class="breathing-buttons">
+                            <button id="breathingStart" class="btn btn-primary">Start</button>
+                            <button id="breathingPause" class="btn btn-secondary" disabled>Pause</button>
+                            <button id="breathingReset" class="btn btn-secondary">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timer Panel -->
+            <section id="timer-panel" class="panel" role="tabpanel" aria-labelledby="timer-tab">
+                <h2>Stress Relief Timer</h2>
+                <div class="timer-container">
+                    <div class="timer-display">
+                        <div id="timerTime" class="timer-time">00:00</div>
+                        <div id="timerCelebration" class="timer-celebration hidden"></div>
+                    </div>
+
+                    <div class="timer-quick-buttons">
+                        <button class="btn btn-quick" data-minutes="1">1 min</button>
+                        <button class="btn btn-quick" data-minutes="3">3 min</button>
+                        <button class="btn btn-quick" data-minutes="5">5 min</button>
+                        <button class="btn btn-quick" data-minutes="10">10 min</button>
+                    </div>
+
+                    <div class="timer-custom">
+                        <label for="customMinutes">Custom minutes (1-60):</label>
+                        <input type="number" id="customMinutes" min="1" max="60" value="5" aria-label="Custom timer duration in minutes">
+                    </div>
+
+                    <div class="timer-buttons">
+                        <button id="timerStart" class="btn btn-primary">Start</button>
+                        <button id="timerPause" class="btn btn-secondary" disabled>Pause</button>
+                        <button id="timerReset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Journal Panel -->
+            <section id="journal-panel" class="panel" role="tabpanel" aria-labelledby="journal-tab">
+                <h2>Journal</h2>
+                <div class="journal-container">
+                    <form id="journalForm" class="journal-form">
+                        <div class="form-group">
+                            <label for="journalHappened">What happened?</label>
+                            <textarea id="journalHappened" rows="3" required aria-required="true"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="journalFeeling">What I felt (0-10):</label>
+                            <input type="range" id="journalFeeling" min="0" max="10" value="5" aria-label="Stress level from 0 to 10">
+                            <output for="journalFeeling" id="feelingOutput">5</output>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="journalThoughts">Thoughts:</label>
+                            <textarea id="journalThoughts" rows="3" required aria-required="true"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="journalNextStep">One small next step:</label>
+                            <textarea id="journalNextStep" rows="2" required aria-required="true"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Save Entry</button>
+                    </form>
+
+                    <div class="journal-filters">
+                        <div class="search-box">
+                            <label for="journalSearch">Search:</label>
+                            <input type="text" id="journalSearch" placeholder="Search entries..." aria-label="Search journal entries">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="btn btn-filter active" data-filter="all">All</button>
+                            <button class="btn btn-filter" data-filter="today">Today</button>
+                            <button class="btn btn-filter" data-filter="week">Last 7 Days</button>
+                        </div>
+                    </div>
+
+                    <div id="journalEntries" class="journal-entries">
+                        <!-- Entries will be dynamically inserted here -->
+                    </div>
+
+                    <div class="journal-actions">
+                        <button id="clearAllEntries" class="btn btn-danger">Clear All Entries</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sounds Panel -->
+            <section id="sounds-panel" class="panel" role="tabpanel" aria-labelledby="sounds-tab">
+                <h2>Calming Sounds</h2>
+                <div class="sounds-container">
+                    <div class="sound-selector">
+                        <button class="sound-option btn" data-sound="rain">
+                            <span class="sound-icon">🌧️</span>
+                            <span>Rain</span>
+                        </button>
+                        <button class="sound-option btn" data-sound="ocean">
+                            <span class="sound-icon">🌊</span>
+                            <span>Ocean</span>
+                        </button>
+                        <button class="sound-option btn" data-sound="whitenoise">
+                            <span class="sound-icon">🔊</span>
+                            <span>White Noise</span>
+                        </button>
+                    </div>
+
+                    <div class="sound-controls">
+                        <div class="volume-control">
+                            <label for="soundVolume">Volume:</label>
+                            <input type="range" id="soundVolume" min="0" max="100" value="50" aria-label="Sound volume">
+                            <output for="soundVolume" id="volumeOutput">50%</output>
+                        </div>
+
+                        <div class="sound-buttons">
+                            <button id="soundPlay" class="btn btn-primary">Play</button>
+                            <button id="soundStop" class="btn btn-secondary" disabled>Stop</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Panel -->
+            <section id="progress-panel" class="panel" role="tabpanel" aria-labelledby="progress-tab">
+                <h2>Your Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-stats">
+                        <div class="stat-card">
+                            <div class="stat-value" id="streakValue">0</div>
+                            <div class="stat-label">Day Streak 🔥</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="breathingMinutes">0</div>
+                            <div class="stat-label">Breathing Minutes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="timerMinutes">0</div>
+                            <div class="stat-label">Timer Minutes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="journalEntriesCount">0</div>
+                            <div class="stat-label">Journal Entries</div>
+                        </div>
+                    </div>
+
+                    <div class="weekly-stats">
+                        <h3>Weekly Activity</h3>
+                        <div id="weeklyChart" class="weekly-chart">
+                            <!-- Chart will be dynamically generated -->
+                        </div>
+                    </div>
+
+                    <div class="progress-actions">
+                        <button id="resetProgress" class="btn btn-danger">Reset Progress</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
